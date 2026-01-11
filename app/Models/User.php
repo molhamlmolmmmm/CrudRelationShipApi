@@ -22,6 +22,9 @@ class User extends Authenticatable
         'email',
         'password',
     ];
+    public function posts(){
+        return $this->hasMany(post::class);
+    }
 
 
     /**

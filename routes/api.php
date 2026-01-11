@@ -7,6 +7,7 @@ use App\Http\Controllers\NewsController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\WriterController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\PostController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Symfony\Component\Routing\Route as RoutingRoute;
@@ -33,7 +34,7 @@ Route::post('/login',[AuthController::class,'login']);
 
 Route::middleware(['auth:sanctum'])->group(function(){
     Route::post('/logout',[AuthController::class,'logout']);
-    Route::post('/TeacherCreate',[TeacherController::class,'store']);
+    Route::middleware(['validate'])->post('/TeacherCreate',[TeacherController::class,'store']);
     Route::get('/Teacher/show/{id}',[TeacherController::class,'show']);
     Route::delete('/Teacher/delete/{id}',[TeacherController::class,'destroy']);
     Route::put('/Teacher/update/{id}',[TeacherController::class,'update']);
@@ -68,4 +69,8 @@ Route::middleware(['auth:sanctum'])->group(function(){
     Route::get('/CourseTeacher/all',[CourseTeacherController::class,'ShowAllCoursesForAllTeacher']);
     Route::delete('/CourseTeacher/delete/{id}',[CourseTeacherController::class,'destroy']);
     Route::put('/CourseTeacher/update/{id}',[CourseTeacherController::class,'update']);
+
+    //crud post with auth
+    Route::post('/post/create/',[PostController::class,'store']);
+
 });
