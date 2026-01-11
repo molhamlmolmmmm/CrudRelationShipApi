@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\CourseController;
+use App\Http\Controllers\CourseTeacherController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\TeacherController;
 use App\Http\Controllers\WriterController;
@@ -40,5 +42,21 @@ Route::post('/news/create/{id}',[NewsController::class,'store']);
 Route::get('/news/allNewsForOneWriter/{id}',[NewsController::class,'allNewsForOneWriter']);
 Route::get('/news/allNewsForAllWriters',[NewsController::class,'allNewsForAllWriters']);
 Route::put('/news/update/{id}',[NewsController::class,'update']);
+
+//crud course
+Route::post('/course/create',[CourseController::class,'store']);
+Route::get('/course/show/{id}',[CourseController::class,'show']);
+Route::get('/course/all',[CourseController::class,'index']);
+Route::delete('/course/delete/{id}',[CourseController::class,'destroy']);
+Route::put('/course/update/{id}',[CourseController::class,'update']);
+
+
+//crud courseTeacher
+
+Route::post('/CourseTeacher/create/{id}',[CourseTeacherController::class,'store']);
+Route::get('/CourseTeacher/show/{id}',[CourseTeacherController::class,'show']);
+Route::get('/CourseTeacher/all',[CourseTeacherController::class,'ShowAllCoursesForAllTeacher']);
+Route::delete('/CourseTeacher/delete/{id}',[CourseTeacherController::class,'destroy']);
+Route::put('/CourseTeacher/update/{id}',[CourseTeacherController::class,'update']);
 
 

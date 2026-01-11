@@ -14,4 +14,8 @@ class Teacher extends Model
      public function profile(){
         return $this->hasone(profile::class);
     }
+     public function courses(){
+        return $this ->belongsToMany(Course::class);
+    }
+
 }
