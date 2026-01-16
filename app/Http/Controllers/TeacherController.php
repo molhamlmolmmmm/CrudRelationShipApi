@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Teacher;
+use Illuminate\Foundation\Auth\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class TeacherController extends Controller
 {
@@ -12,46 +14,36 @@ class TeacherController extends Controller
      */
     public function index()
     {
-        $teacher= Teacher::with('profile')->get();
-        return response()->json($teacher);
+        $user= User::with('profile')->get();
+        return response()->json([$user]);
+
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
+  
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-         $teacher= Teacher::create([
+        $techer = User::create([
             'name'=>$request->name,
             'email'=>$request->email,
-            'password'=>$request->password,
+            'password'=>Hash::make($request->password) ,
         ]);
-        $teacher->profile()->create([
+        $techer->profile()->create([
             'address'=>$request->address,
             'phone'=>$request->phone,
         ]);
-        return response()->json(['status=>ok'],201);
-        
+        return response()->json(['status=>ok']);       
     }
 
     /**
      * Display the specified resource.
      */
-    public function show($id)
+    public function show(Request $request)
     {
-        $teacher= Teacher::with('Profile')->findOrFail($id);
-        if(!empty( $teacher)){
-            return response()->json($teacher);
-        }
-        return response()->json(['status=>not found'],400);
+        $user =$request->user();
+        $userWithProfile= $user->with('profile');   
+        return response()->json([$userWithProfile]);
+
     }
 
     /**
@@ -65,38 +57,26 @@ class TeacherController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request,  $id)
+    public function update(Request $request)
     {
-        $teacher= Teacher::findOrFail($id);
-        if(!empty($teacher)){
-            $teacher->update([
-                'name'=>$request->name,
-                'email'=>$request->email,
-                'password'=>$request->password,
-            ]);
-            $teacher->profile()->update([
-                'address'=>$request->address,
-                'phone'=>$request->phone,
-            ]);
-            return response()->json(['status=>successfully'],status: 202);        
+     $user=$request->user();
+        $userupdate=$user->profile()->update([
+            'address'=>$request->address,
+            'phone'=>$request->phone,
+        ]);
+        return response()->json(['status=>ok']);       
 
-        }
-        return response()->json(['status=>not found'],400);        
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy($id)
+    public function destroy(Request $request)
     {
-        $teacher=Teacher::findOrFail($id);
-        if(!empty($teacher)){
-            $teacher->profile()->delete();
-            $teacher->delete();
-            return response()->json(['status=>deleted successfully'],201);
-        }
-        return response()->json(['status=>not found '],400);
-
+        $user=$request->user();
+        $user->profile()->delete();
+        $user->delete();
+        return response()->json(['status=>ok']);       
 
     }
 }

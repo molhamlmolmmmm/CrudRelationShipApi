@@ -33,12 +33,18 @@ Route::post('/login',[AuthController::class,'login']);
 
 
 Route::middleware(['auth:sanctum'])->group(function(){
-    Route::post('/logout',[AuthController::class,'logout']);
-    Route::middleware(['validate'])->post('/TeacherCreate',[TeacherController::class,'store']);
-    Route::get('/Teacher/show/{id}',[TeacherController::class,'show']);
-    Route::delete('/Teacher/delete/{id}',[TeacherController::class,'destroy']);
-    Route::put('/Teacher/update/{id}',[TeacherController::class,'update']);
+     Route::post('/logout',[AuthController::class,'logout']);
+    Route::post('/TeacherCreate',[TeacherController::class,'store']);
+    Route::get('/Teacher/show',[TeacherController::class,'show']);
+    Route::delete('/Teacher/delete/',[TeacherController::class,'destroy']);
+    Route::put('/Teacher/update/',[TeacherController::class,'update']);
     Route::get('/Teacher/all',[TeacherController::class,'index']);
+    // Route::post('/logout',[AuthController::class,'logout']);
+    // Route::middleware(['validate'])->post('/TeacherCreate',[TeacherController::class,'store']);
+    // Route::get('/Teacher/show/{id}',[TeacherController::class,'show']);
+    // Route::delete('/Teacher/delete/{id}',[TeacherController::class,'destroy']);
+    // Route::put('/Teacher/update/{id}',[TeacherController::class,'update']);
+    // Route::get('/Teacher/all',[TeacherController::class,'index']);
     // writer crud
     Route::post('/Writer/create',[WriterController::class,'store']);
     Route::get('/Writer/show/{id}',[WriterController::class,'show']);

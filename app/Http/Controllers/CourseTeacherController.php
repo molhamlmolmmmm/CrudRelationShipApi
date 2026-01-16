@@ -10,20 +10,14 @@ class CourseTeacherController extends Controller
 {
     public function ShowAllCoursesForAllTeacher()
     {
-        $teacher=Teacher::with('courses')->get();
-        return response()->json($teacher);
+     
         
     }
 
 
     public function store(Request $request,$id)
     {
-        $teacher=Teacher::findOrFail($id);
-        $teacher->courses()->attach($request->courseId);
-        $teacherC=$teacher->load('courses');
-
-        return response()->json(['status=>ok',$teacherC],202);
-        
+ 
     }
 
     /**
@@ -31,10 +25,7 @@ class CourseTeacherController extends Controller
      */
     public function show($Teacherid)
     {
-        $teacher=Teacher::with('courses')->findOrFail($Teacherid);
-        return response()->json(['status=>ok',$teacher],202);
-
-
+        
     }
 
 
@@ -43,11 +34,7 @@ class CourseTeacherController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $teacher= Teacher::findOrFail($id);
-        $teacher->courses()->syncWithoutDetaching($request->courseId);   
-        return response()->json(['status=>a new addtion',$teacher],202);
-
-        
+       
     }
 
     /**
@@ -55,10 +42,6 @@ class CourseTeacherController extends Controller
      */
     public function destroy($id)
     {
-        $teacher= Teacher::findOrFail($id);
-        $teacher->courses()->detach(2);
-        return response()->json(['status=>ok',$teacher],202);
-
         
     }
 }
